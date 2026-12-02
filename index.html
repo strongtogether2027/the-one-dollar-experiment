@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>THE $1 EXPERIMENT</title>
+<meta name="description" content="A global social experiment. One person. One dollar. One world.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071321;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203347}
+.logo{font-weight:bold;letter-spacing:1px;color:#65dfcd}
+nav a{color:#b9cbd9;text-decoration:none;margin-left:18px;font-size:13px}
+.hero{text-align:center;padding:75px 20px 40px}
+.globe{font-size:90px;margin-bottom:20px}
+h1{font-size:clamp(34px,7vw,65px);margin:10px 0}
+.green{color:#65dfcd}
+.subtitle{color:#afc1d0;font-size:18px;line-height:1.6;max-width:620px;margin:20px auto}
+.wrap{max-width:1000px;margin:auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#102337;border:1px solid #243c50;border-radius:14px;padding:25px;text-align:center}
+.number{font-size:30px;font-weight:bold;margin:10px}
+.label{color:#9eb4c5;font-size:12px}
+section{padding:35px 0}
+h2{text-align:center;font-size:27px}
+.description{color:#b9cbd9;line-height:1.8;text-align:center;max-width:700px;margin:auto}
+.amounts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.amount{background:#18374b;border:1px solid #36566c;color:white;padding:13px 25px;border-radius:9px;cursor:pointer}
+.amount.active{background:#167c72;border-color:#65dfcd}
+input{background:#0c1e30;border:1px solid #36566c;color:white;padding:14px;border-radius:8px;width:100%;margin:8px 0}
+button{cursor:pointer}
+.donate{display:block;background:#65dfcd;color:#071321;border:0;border-radius:9px;padding:16px 30px;font-size:17px;font-weight:bold;margin:20px auto;width:100%;max-width:330px}
+.note{color:#8ea5b7;font-size:12px;text-align:center;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+td,th{padding:15px;border-bottom:1px solid #294054;text-align:left}
+th{color:#65dfcd}
+footer{text-align:center;padding:35px;color:#8299ab;border-top:1px solid #203347;font-size:12px}
+@media(max-width:600px){nav{display:none}.stats{grid-template-columns:1fr}header{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌍 THE $1 EXPERIMENT</div>
+<nav>
+<a href="#about">About</a>
+<a href="#leaderboard">Leaderboard</a>
+<a href="#transparency">Transparency</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="globe">🌎</div>
+<h1>A Dollar Is Small.<br><span class="green">Together, We're Not.</span></h1>
+<p class="subtitle">One person. One dollar. One world. A global social experiment exploring what strangers can achieve together.</p>
+</div>
+
+<div class="wrap">
+<div class="stats">
+<div class="card"><div class="label">TOTAL RAISED</div><div class="number">$0.00</div></div>
+<div class="card"><div class="label">PARTICIPANTS</div><div class="number">0</div></div>
+<div class="card"><div class="label">COUNTRIES</div><div class="number">0</div></div>
+</div>
+
+<section id="about">
+<h2>What Is The Experiment?</h2>
+<p class="description">What happens when people from around the world are invited to contribute just one dollar to a shared social experiment? We want to find out. Participation is voluntary, and every contribution will help fund the experiment, its research and its final public report.</p>
+</section>
+
+<section id="donate" class="card">
+<h2>Be Part of the Experiment</h2>
+<p class="description">Choose your contribution amount.</p>
+<div class="amounts">
+<button class="amount active" onclick="choose(1,this)">$1</button>
+<button class="amount" onclick="choose(5,this)">$5</button>
+<button class="amount" onclick="choose(10,this)">$10</button>
+<button class="amount" onclick="choose(25,this)">$25</button>
+</div>
+<input id="custom" type="number" min="1" step="0.01" placeholder="Or enter another amount in USD" oninput="customAmount()">
+<p class="note">Payment processing is not yet connected. No payment will be taken on this website.</p>
+<button class="donate" onclick="alert('Thank you for your interest! Payments are not available yet.')">PAYMENTS COMING SOON</button>
+</section>
+
+<section id="leaderboard">
+<h2>🌍 Global Leaderboard</h2>
+<p class="description">Verified contributions by country and public contributor nicknames will appear here once the experiment launches.</p>
+<div class="card">
+<table>
+<tr><th>Country</th><th>Contributions</th></tr>
+<tr><td colspan="2" style="text-align:center;color:#9eb4c5">No verified contributions yet</td></tr>
+</table>
+</div>
+</section>
+
+<section id="transparency">
+<h2>Full Transparency</h2>
+<p class="description">Our commitment is simple: document contributions, disclose fees and expenses, and publish a final report showing how the experiment was funded and what it achieved.</p>
+</section>
+</div>
+
+<footer>
+THE $1 EXPERIMENT<br><br>
+One person. One dollar. One world.<br><br>
+An independent social experiment. No payments are currently being accepted.
+</footer>
+
+<script>
+let selected=1;
+function choose(n,button){
+selected=n;
+document.querySelectorAll('.amount').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('custom').value='';
+}
+function customAmount(){
+document.querySelectorAll('.amount').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
